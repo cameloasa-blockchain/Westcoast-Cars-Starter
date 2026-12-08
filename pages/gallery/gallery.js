@@ -32,19 +32,6 @@ const displayVehicles = (vehicles) => {
     }
     */
 
-    // lägg till ul till section vehicles-gallery
-    const createCard = () => {
-        const card = document.createElement('section');
-        card.classList.add('card');
-        return card
-    }
-
-    const createSpan = (text, className) => {
-        const span = document.createElement('span');
-        span.textContent = text;
-        span.classList.add(className)
-        return span
-    }
 
     vehicles.map((vehicle) => {
         //vi ska skapa en card
@@ -58,6 +45,9 @@ const displayVehicles = (vehicles) => {
 
         card.appendChild(info)
 
+        const image = createImage(vehicle.imageUrl, vehicle.model)
+        card.appendChild(image)
+
 
         // lägg till card till galery
         gallery.appendChild(card)
@@ -65,6 +55,29 @@ const displayVehicles = (vehicles) => {
 
     })
     
+}
+
+// lägg till ul till section vehicles-gallery
+const createCard = () => {
+    const card = document.createElement('section');
+    card.classList.add('card');
+    return card
+}
+
+    // create span 
+const createSpan = (text, className) => {
+    const span = document.createElement('span');
+    span.textContent = text;
+    span.classList.add(className)
+    return span
+    }
+
+    // function för tt lägga till img bilen
+const createImage = (imageUrl, alt) => {
+    const image = document.createElement('img')
+    image.setAttribute('src',imageUrl)
+    image.setAttribute('alt', alt)
+    return image
 }
 
 document.addEventListener('DOMContentLoaded', initApp)
