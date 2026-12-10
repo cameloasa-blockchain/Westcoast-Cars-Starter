@@ -45,14 +45,16 @@ const displayVehicles = (vehicles) => {
 
         card.appendChild(info)
 
-        const image = createImage(vehicle.imageUrl, vehicle.model)
+        const image = createImage(vehicle.imageUrl, vehicle.model, vehicle.id)
         card.appendChild(image)
 
 
         // lägg till card till galery
         gallery.appendChild(card)
 
-
+        const images = Array.from(document.querySelectorAll('.card img'))
+        //skapa click hantering
+        addImageNavigationClickHandler(images, '../vehicle/vehicle-details.html')
     })
     
 }
@@ -73,11 +75,30 @@ const createSpan = (text, className) => {
     }
 
     // function för tt lägga till img bilen
-const createImage = (imageUrl, alt) => {
+const createImage = (imageUrl, alt, id) => {
     const image = document.createElement('img')
     image.setAttribute('src',imageUrl)
     image.setAttribute('alt', alt)
+    image.setAttribute('id', id)
+    //image.setAttribute('data-id', id)
     return image
+}
+
+//lägg till en click händelse till varje bild
+const addImageNavigationClickHandler = (images, url) => {
+
+    images.map((image) => {
+        // hämta ut id fron bilden
+        const id = image.getAttribute('id')
+
+        //lääg till click
+        image.addEventListener('click', () => {
+            //navigera till en ny sida
+        location.href = `${url}?vehicleId=${id}`
+        })
+
+    })
+    
 }
 
 document.addEventListener('DOMContentLoaded', initApp)
