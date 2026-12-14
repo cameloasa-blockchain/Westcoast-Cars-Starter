@@ -6,7 +6,6 @@ import {
   addImageNavigationClickHandler,
 } from '../../scripts/dom.js';
 
-import {listAllVehicles} from '../../data/vehicles.js'
 
 const gallery = document.querySelector('#vehicles-gallery');
 const main = document.querySelector('main');
@@ -19,10 +18,30 @@ const initApp = () => {
   );
 
   main.insertAdjacentElement('beforebegin', pageHeader);
+
   //main.prepend(pageHeader)
-  const vehicles = listAllVehicles()
-  displayVehicles(vehicles)
+  //const vehicles = listAllVehicles()
+
+  /*
+  const url = 'http://localhost:3000/vehicles/'
+
+  fetch(url).then(response =>
+  response.json().then(data => displayVehicles(data))
+); */
+
+  getAllVehicles()
+  
 };
+
+const getAllVehicles = async () => {
+  const url = 'http://localhost:3000/vehicles/'
+
+  const response = await fetch(url)
+  console.log('RESPONSE', response)
+  const data = await response.json()
+  console.log('DATA', data)
+  displayVehicles(data)
+}
 
 const displayVehicles = (vehicles) => {
   vehicles.map((vehicle) => {
