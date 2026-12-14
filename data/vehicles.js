@@ -131,7 +131,7 @@ const vehicles = [
   },
 ];
 
-/*
+
 export const getVehicle = (id) => {
   const vehicle = vehicles.find((vehicle) => vehicle.id === +id);
   return vehicle === undefined ? null : vehicle;
@@ -140,4 +140,5 @@ export const getVehicle = (id) => {
 export const listAllVehicles = () => {
   return vehicles;
 };
-*/
+
+
