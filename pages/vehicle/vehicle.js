@@ -1,5 +1,5 @@
 import { createPageHeader } from '../../scripts/dom.js';
-import {getVehicle} from '../../scripts/httpClient.js'
+import HttpClient from '../../scripts/httpClient.js'
 
 
 const detailsArea = document.querySelector('#details-area');
@@ -7,20 +7,24 @@ const main = document.querySelector('main');
 
 const initApp = async () => {
   const vehicleId = location.search.split('=')[1];
-  const vehicle = await getVehicle(vehicleId)
-  
-  
-  const pageHeader = createPageHeader(
-    `${vehicle.manufacturer} ${vehicle.model}`,
-    'h1',
-    'page-title center-text mt-3',
-  );
+
+  try {
+    const vehicle = await new HttpClient('vehicles').findVehicle(vehicleId)
+
+    const pageHeader = createPageHeader(
+      `${vehicle.manufacturer} ${vehicle.model}`,
+      'h1',
+      'page-title center-text mt-3',
+    );
   
 
-  main.insertAdjacentElement('beforebegin', pageHeader);
+    main.insertAdjacentElement('beforebegin', pageHeader);
 
-  detailsArea.innerHTML = createDisplay(vehicle);
+    detailsArea.innerHTML = createDisplay(vehicle);
   
+  } catch (error) {
+    console.log('There are problems')
+  }
 };
 
 function createDisplay(vehicle) {

@@ -6,7 +6,7 @@ import {
   addImageNavigationClickHandler,
 } from '../../scripts/dom.js';
 
-import {getAllVehicles} from '../../scripts/httpClient.js'
+import HttpClient from '../../scripts/httpClient.js'
 
 
 const gallery = document.querySelector('#vehicles-gallery');
@@ -21,18 +21,13 @@ const initApp = async () => {
 
   main.insertAdjacentElement('beforebegin', pageHeader);
 
-  //main.prepend(pageHeader)
-  //const vehicles = listAllVehicles()
-
-  /*
-  const url = 'http://localhost:3000/vehicles/'
-
-  fetch(url).then(response =>
-  response.json().then(data => displayVehicles(data))
-); */
-
-  const vehicles = await getAllVehicles()
-  displayVehicles(vehicles)
+  try {
+    const vehicles = await new HttpClient('vehicles').listAllVehicles()
+    displayVehicles(vehicles)
+  } catch (error) {
+    console.log('Error')
+  }
+  
   
 };
 
