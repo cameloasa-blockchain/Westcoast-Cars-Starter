@@ -6,11 +6,13 @@ import {
   addImageNavigationClickHandler,
 } from '../../scripts/dom.js';
 
+import {getAllVehicles} from '../../scripts/httpClient.js'
+
 
 const gallery = document.querySelector('#vehicles-gallery');
 const main = document.querySelector('main');
 
-const initApp = () => {
+const initApp = async () => {
   const pageHeader = createPageHeader(
     'Våra aktuella bilar',
     'h1',
@@ -29,19 +31,10 @@ const initApp = () => {
   response.json().then(data => displayVehicles(data))
 ); */
 
-  getAllVehicles()
+  const vehicles = await getAllVehicles()
+  displayVehicles(vehicles)
   
 };
-
-const getAllVehicles = async () => {
-  const url = 'http://localhost:3000/vehicles/'
-
-  const response = await fetch(url)
-  console.log('RESPONSE', response)
-  const data = await response.json()
-  console.log('DATA', data)
-  displayVehicles(data)
-}
 
 const displayVehicles = (vehicles) => {
   vehicles.map((vehicle) => {

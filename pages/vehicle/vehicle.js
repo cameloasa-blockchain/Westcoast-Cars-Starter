@@ -1,21 +1,26 @@
 import { createPageHeader } from '../../scripts/dom.js';
-import { getVehicle } from '../../data/vehicles.js';
+import {getVehicle} from '../../scripts/httpClient.js'
+
 
 const detailsArea = document.querySelector('#details-area');
 const main = document.querySelector('main');
 
-const initApp = () => {
+const initApp = async () => {
   const vehicleId = location.search.split('=')[1];
-  const vehicle = getVehicle(vehicleId);
-
+  const vehicle = await getVehicle(vehicleId)
+  
+  
   const pageHeader = createPageHeader(
     `${vehicle.manufacturer} ${vehicle.model}`,
     'h1',
     'page-title center-text mt-3',
   );
+  
 
   main.insertAdjacentElement('beforebegin', pageHeader);
+
   detailsArea.innerHTML = createDisplay(vehicle);
+  
 };
 
 function createDisplay(vehicle) {
